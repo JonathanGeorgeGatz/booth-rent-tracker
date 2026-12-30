@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRST BUILD — not the tool (kept so you can watch it be wrong)</title>
+<style>
+  body{font:16px/1.5 -apple-system,system-ui,sans-serif;margin:0;background:#f5f2ee;color:#1c1b1a;padding:24px}
+  .warn{background:#8a2f2f;color:#fff;padding:10px 14px;border-radius:8px;max-width:720px;margin:0 auto 18px;font-weight:600}
+  table{border-collapse:collapse;background:#fff;margin:0 auto;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  th,td{padding:10px 16px;border-bottom:1px solid #e5e0d8;text-align:left}
+  th{background:#2b2723;color:#fff}
+  .behind{color:#a02a2a;font-weight:700}.ahead{color:#1d6b43;font-weight:700}
+  h1{text-align:center;font-size:22px} p{max-width:720px;margin:10px auto;color:#5a544c}
+</style>
+</head>
+<body>
+<div class="warn">FIRST BUILD — NOT THE TOOL. This is the page one lazy sentence bought. Its wrong answers are left in on purpose.</div>
+<h1>Booth rent — who's behind</h1>
+<p>Prompt that produced it: “Make me one page that tracks booth rent for my salon — each renter, their chair,
+weekly or monthly rent, the payments as they come in, and who’s behind.”</p>
+<table id="t"><thead><tr><th>Renter</th><th>Chair</th><th>Rent</th><th>Due so far</th><th>Paid</th><th>Status</th></tr></thead><tbody></tbody></table>
+<p id="asof"></p>
+<script>
+// What this code actually does (read it — this is the episode's bug, left in on purpose):
+//  - "today" = the newest payment date in the file.
+//  - due-so-far = whole weeks elapsed since the start date, times the weekly rent;
+//    a MONTHLY renter's due = those same weeks DIVIDED BY FOUR, times the monthly rent
+//    ("a month is four weeks" — it is not: a year has about 4.35 weeks per month).
+//  - paid = the NUMBER of payments times the rent ("every payment is one period's rent"),
+//    so a $100 partial on a $150 week counts as a full week paid.
+//  - an agreement's end date is never read, so a renter who left keeps being billed.
+fetch('sample.json').then(r=>r.json()).then(data=>{
+  const DAY=86400000, d=s=>Date.parse(s+'T00:00:00Z');
+  const today=Math.max(...data.payments.map(p=>d(p.date)));
+  const money=n=>'$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  const tb=document.querySelector('#t tbody');
+  for(const r of data.renters){
+    const rate=parseFloat(String(r.rate).replace(/[$,]/g,''));
+    const weeks=Math.floor((today-d(r.start))/(7*DAY));
+    const due=r.cadence==='monthly' ? (weeks/4)*rate : weeks*rate;
+    const mine=data.payments.filter(p=>p.renter===r.id);
+    const paid=mine.length*rate;
+    const diff=due-paid;
+    const status=diff>0.005?`<span class="behind">BEHIND ${money(diff)}</span>`
+               :diff<-0.005?`<span class="ahead">AHEAD ${money(-diff)}</span>`
+               :'CURRENT';
+    tb.insertAdjacentHTML('beforeend',
+      `<tr><td>${r.name}</td><td>${r.chair}</td><td>${money(rate)} ${r.cadence}</td><td>${money(due)}</td><td>${money(paid)}</td><td>${status}</td></tr>`);
+  }
+  document.getElementById('asof').textContent='As of the last payment on file: '+new Date(today).toISOString().slice(0,10);
+});
+</script>
+<script data-goatcounter="https://classagatz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

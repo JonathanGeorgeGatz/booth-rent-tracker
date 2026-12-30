@@ -1,0 +1,1220 @@
+{
+ "business": "Hazelwood Salon",
+ "note": "Sample data. Hazelwood Salon is a sample salon to test against - renters and payments generated for the build. Contact emails, if any, use @example.com.",
+ "chairs": 5,
+ "renters": [
+  {
+   "id": "R-01",
+   "name": "Shay Dominguez",
+   "chair": "Chair 2",
+   "cadence": "weekly",
+   "rate": "185.00",
+   "start": "2026-03-02",
+   "graceDays": 3,
+   "lateFee": "20.00"
+  },
+  {
+   "id": "R-02",
+   "name": "Imani Brooks",
+   "chair": "Chair 3",
+   "cadence": "monthly",
+   "rate": "800.00",
+   "start": "2026-02-01",
+   "graceDays": 3,
+   "lateFee": "25.00"
+  },
+  {
+   "id": "R-03",
+   "name": "Walt Jurgens",
+   "chair": "Chair 4",
+   "cadence": "weekly",
+   "rate": "150.00",
+   "start": "2026-01-05",
+   "graceDays": 3,
+   "lateFee": ""
+  },
+  {
+   "id": "R-04",
+   "name": "Noor Haddad",
+   "chair": "Chair 5",
+   "cadence": "weekly",
+   "rate": "165.00",
+   "start": "2026-06-01",
+   "graceDays": 3,
+   "lateFee": "15.00"
+  },
+  {
+   "id": "R-05",
+   "name": "Colleen Byrne",
+   "chair": "Chair 1",
+   "cadence": "weekly",
+   "rate": "160.00",
+   "start": "2026-01-12",
+   "graceDays": 3,
+   "lateFee": "20.00",
+   "end": "2026-10-03"
+  }
+ ],
+ "payments": [
+  {
+   "id": "P-001",
+   "date": "2026-03-02",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-002",
+   "date": "2026-03-09",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-003",
+   "date": "2026-03-16",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-004",
+   "date": "2026-03-23",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-005",
+   "date": "2026-03-30",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-006",
+   "date": "2026-04-06",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-007",
+   "date": "2026-04-13",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-008",
+   "date": "2026-04-20",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-009",
+   "date": "2026-04-27",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-010",
+   "date": "2026-05-04",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-011",
+   "date": "2026-05-11",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-012",
+   "date": "2026-05-18",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-013",
+   "date": "2026-05-25",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-014",
+   "date": "2026-06-01",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-015",
+   "date": "2026-06-08",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-016",
+   "date": "2026-06-15",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-017",
+   "date": "2026-06-22",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-018",
+   "date": "2026-06-29",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-019",
+   "date": "2026-07-06",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-020",
+   "date": "2026-07-13",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-021",
+   "date": "2026-07-20",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-022",
+   "date": "2026-07-27",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-023",
+   "date": "2026-08-03",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-024",
+   "date": "2026-08-10",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-025",
+   "date": "2026-08-17",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-026",
+   "date": "2026-08-24",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-027",
+   "date": "2026-08-31",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-028",
+   "date": "2026-09-07",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-029",
+   "date": "2026-09-14",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-030",
+   "date": "2026-09-21",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-031",
+   "date": "2026-09-28",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-032",
+   "date": "2026-10-05",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-033",
+   "date": "2026-10-12",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-034",
+   "date": "2026-02-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-035",
+   "date": "2026-03-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-036",
+   "date": "2026-04-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-037",
+   "date": "2026-05-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-038",
+   "date": "2026-06-03",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-039",
+   "date": "2026-07-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-040",
+   "date": "2026-08-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-041",
+   "date": "2026-09-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-042",
+   "date": "2026-10-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-043",
+   "date": "2026-01-05",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-044",
+   "date": "2026-01-12",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-045",
+   "date": "2026-01-19",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-046",
+   "date": "2026-01-26",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-047",
+   "date": "2026-02-02",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-048",
+   "date": "2026-02-09",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-049",
+   "date": "2026-02-16",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-050",
+   "date": "2026-02-23",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-051",
+   "date": "2026-03-02",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-052",
+   "date": "2026-03-09",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-053",
+   "date": "2026-03-16",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-054",
+   "date": "2026-03-23",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-055",
+   "date": "2026-03-30",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-056",
+   "date": "2026-04-06",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-057",
+   "date": "2026-04-13",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-058",
+   "date": "2026-04-20",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-059",
+   "date": "2026-04-27",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-060",
+   "date": "2026-05-04",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-061",
+   "date": "2026-05-11",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-062",
+   "date": "2026-05-18",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-063",
+   "date": "2026-05-25",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-064",
+   "date": "2026-06-01",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-065",
+   "date": "2026-06-08",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-066",
+   "date": "2026-06-15",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-067",
+   "date": "2026-06-22",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-068",
+   "date": "2026-06-29",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-069",
+   "date": "2026-07-06",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-070",
+   "date": "2026-07-13",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-071",
+   "date": "2026-07-20",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-072",
+   "date": "2026-07-27",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-073",
+   "date": "2026-08-03",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-074",
+   "date": "2026-08-10",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-075",
+   "date": "2026-08-17",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-076",
+   "date": "2026-08-24",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-077",
+   "date": "2026-08-31",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-078",
+   "date": "2026-09-07",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-079",
+   "date": "2026-09-14",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-080",
+   "date": "2026-09-21",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-081",
+   "date": "2026-09-28",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-082",
+   "date": "2026-10-05",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-083",
+   "date": "2026-10-12",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-084",
+   "date": "2026-10-19",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-085",
+   "date": "2026-10-26",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-086",
+   "date": "2026-10-30",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "Friday catch-up"
+  },
+  {
+   "id": "P-087",
+   "date": "2026-06-01",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-088",
+   "date": "2026-06-08",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-089",
+   "date": "2026-06-15",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-090",
+   "date": "2026-06-22",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-091",
+   "date": "2026-06-29",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-092",
+   "date": "2026-07-06",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-093",
+   "date": "2026-07-13",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-094",
+   "date": "2026-07-20",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-095",
+   "date": "2026-07-27",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-096",
+   "date": "2026-08-03",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-097",
+   "date": "2026-08-10",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-098",
+   "date": "2026-08-17",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-099",
+   "date": "2026-08-24",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-100",
+   "date": "2026-08-31",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-101",
+   "date": "2026-09-07",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-102",
+   "date": "2026-09-14",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-103",
+   "date": "2026-09-21",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-104",
+   "date": "2026-09-28",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-105",
+   "date": "2026-10-05",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-106",
+   "date": "2026-10-12",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-107",
+   "date": "2026-10-19",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-108",
+   "date": "2026-10-23",
+   "renter": "R-04",
+   "amount": "330.00",
+   "method": "card",
+   "note": "paid ahead before vacation"
+  },
+  {
+   "id": "P-109",
+   "date": "2026-01-12",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-110",
+   "date": "2026-01-19",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-111",
+   "date": "2026-01-26",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-112",
+   "date": "2026-02-02",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-113",
+   "date": "2026-02-09",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-114",
+   "date": "2026-02-16",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-115",
+   "date": "2026-02-23",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-116",
+   "date": "2026-03-02",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-117",
+   "date": "2026-03-09",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-118",
+   "date": "2026-03-16",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-119",
+   "date": "2026-03-23",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-120",
+   "date": "2026-03-30",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-121",
+   "date": "2026-04-06",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-122",
+   "date": "2026-04-13",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-123",
+   "date": "2026-04-20",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-124",
+   "date": "2026-04-27",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-125",
+   "date": "2026-05-04",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-126",
+   "date": "2026-05-11",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-127",
+   "date": "2026-05-18",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-128",
+   "date": "2026-05-25",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-129",
+   "date": "2026-06-01",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-130",
+   "date": "2026-06-08",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-131",
+   "date": "2026-06-15",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-132",
+   "date": "2026-06-22",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-133",
+   "date": "2026-06-29",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-134",
+   "date": "2026-07-06",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-135",
+   "date": "2026-07-13",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-136",
+   "date": "2026-07-20",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-137",
+   "date": "2026-07-27",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-138",
+   "date": "2026-08-03",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-139",
+   "date": "2026-08-10",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-140",
+   "date": "2026-08-17",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-141",
+   "date": "2026-08-24",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-142",
+   "date": "2026-08-31",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-143",
+   "date": "2026-09-07",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-144",
+   "date": "2026-09-14",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-145",
+   "date": "2026-09-21",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the Booth Rent Tracker yourself — every prompt, in order</title>
+<meta name="description" content="The five prompts that built the free booth rent tracker, in order, with what you should see after each one and the wrong turns to expect.">
+<style>
+  :root{--paper:#f6efe9;--ink:#241c20;--card:#fffdfb;--line:#e4d7cd;--accent:#a4572e;--accent2:#5d3a54;--mut:#7a6a63}
+  @media (prefers-color-scheme:dark){:root{--paper:#1c1418;--ink:#f0e7e2;--card:#261d22;--line:#3c2f36;--accent:#d98a5d;--accent2:#c89ab8;--mut:#a39089}}
+  body{font:17px/1.6 -apple-system,system-ui,Segoe UI,sans-serif;margin:0;background:var(--paper);color:var(--ink)}
+  main{max-width:780px;margin:0 auto;padding:28px 18px 60px}
+  a{color:var(--accent)} h1{font-size:30px;margin:6px 0 4px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:22px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .step h2{margin:0 0 6px;font-size:21px} .n{color:var(--accent);font-weight:800;margin-right:8px}
+  pre{background:#2b2327;color:#f3ece7;padding:14px 16px;border-radius:10px;white-space:pre-wrap;font:15px/1.5 ui-monospace,Menlo,monospace;position:relative}
+  .copy{position:absolute;top:8px;right:8px;background:var(--accent);color:#fff;border:0;border-radius:7px;padding:6px 12px;font:600 13px system-ui;cursor:pointer}
+  .copy:active{transform:scale(.97)}
+  .see{border-left:4px solid #2e7d57;padding:6px 12px;margin:12px 0;background:rgba(46,125,87,.08)}
+  .wrong{border-left:4px solid #a02a2a;padding:6px 12px;margin:12px 0;background:rgba(160,42,42,.08)}
+  .see b,.wrong b{display:block;margin-bottom:2px}
+  footer{color:var(--mut);font-size:14px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+  .files a{display:block;margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">&larr; The Booth Rent Tracker</a></p>
+<h1>Build it yourself.</h1>
+<p>These five prompts, in this order, are the ones from Episode 61. Paste each into your AI assistant,
+compare what comes back to the checkpoint, and when you hit a wrong turn, fix it the way the episode does.
+The first draft and the first engine are linked at the bottom, bugs left in on purpose.</p>
+
+<section class="step" id="s1">
+<h2><span class="n">STEP 1 OF 5</span>The sentence everybody types</h2>
+<p>Start the way everyone starts, so you recognize what comes back. One sentence buys a page that looks finished and answers wrong.</p>
+<pre id="p1">Make me one page that tracks booth rent for my salon — each renter, their chair, weekly or monthly rent, the payments as they come in, and who's behind.<button class="copy">Copy prompt</button></pre>
+<div class="see"><b>You should see:</b> A tidy table — renter, chair, rent, due so far, paid, status — that looks finished. Type in a real book before you trust it.</div>
+<div class="wrong"><b>Common wrong turn:</b> The page bills a monthly renter's month as four weeks, and counts any payment as a full period's rent. A $100 partial on a $150 week reads as paid in full.</div>
+</section>
+
+<section class="step" id="s2">
+<h2><span class="n">STEP 2 OF 5</span>Take the money and the calendar back</h2>
+<p>Nothing crashed in step one — the machine filled every silence with a default. This prompt removes the silences.</p>
+<pre id="p2">Rebuild the money and the calendar, and write the rules into the page. Money is whole cents, never floating point. Every date must be a real calendar day — refuse anything like November 31st, out loud, by name. A weekly agreement comes due every seven days from its start date; a monthly agreement comes due on the same day each month, clamped to the end of a short month. Due-so-far means periods whose due date has arrived, counted on the calendar — never "weeks divided by four". A payment pays that renter's oldest unpaid period first, a partial payment stays counted toward it, and money beyond every due period becomes credit toward the next one. An agreement with an end date stops owing after it ends, but anything unpaid before the end stays owed.<button class="copy">Copy prompt</button></pre>
+<div class="see"><b>You should see:</b> The same table, but the due column now matches a calendar: a monthly renter who has paid every month reads CURRENT, and a partial payer's shortfall shows up week by week.</div>
+<div class="wrong"><b>Common wrong turn:</b> If you don't say "oldest period first", some builds spread a payment across every open week and nothing ever reads fully paid.</div>
+</section>
+
+<section class="step" id="s3">
+<h2><span class="n">STEP 3 OF 5</span>The agreement is the law</h2>
+<p>Grace days and late fees differ chair to chair because the signed agreements differ. The software defers to the paper.</p>
+<pre id="p3">The agreement is the law. Give each renter their own grace days and late fee, read from their agreement — charge a late fee only if their agreement names one, flat, once per late period. One verdict per renter, worst first: BEHIND (two or more unpaid periods), LATE (one unpaid past grace), DUE (one unpaid, still inside grace), PAID AHEAD (credit covers the next period), CURRENT. Coming-due money is information on a tile, never an accusation. Add a printable receipt for any payment and a printable monthly statement per renter: every period, what covered it, the balance, the fee line.<button class="copy">Copy prompt</button></pre>
+<div class="see"><b>You should see:</b> A verdict chip on every renter, a fee column that quotes the agreement, and a statement you could hand across the counter.</div>
+<div class="wrong"><b>Common wrong turn:</b> Letting the page invent a late fee for a renter whose agreement never named one. Fees come from the paper, not the software.</div>
+</section>
+
+<section class="step" id="s4">
+<h2><span class="n">STEP 4 OF 5</span>Make it break its own work</h2>
+<p>Before rent money rides on the page, the page proves itself wrong once.</p>
+<pre id="p4">Pull every money and calendar rule into one small engine file, then write checks that go hunting for its mistakes: a $100 payment on a $150 week, a renter who starts on January 31st, an overpayment, a renter who left mid-year, February 30th, a duplicate payment id. When a check fails, change the code, never the check.<button class="copy">Copy prompt</button></pre>
+<div class="see"><b>You should see:</b> Twenty-nine checks. On the first engine, two fail together — a renter who starts on the 31st never owes February, because the month arithmetic overflowed into March 3rd. The fix clamps to the end of the month.</div>
+<div class="wrong"><b>Common wrong turn:</b> Editing the failing check until it passes. The check was right; the code was wrong.</div>
+</section>
+
+<section class="step" id="s5">
+<h2><span class="n">STEP 5 OF 5</span>Counter work</h2>
+<p>The unglamorous prompt that makes it a tool instead of a demo.</p>
+<pre id="p5">Make it live at the counter: install to a phone's home screen, keep working with no signal, remember the book between visits, back up to a file and restore from one, erase only after asking twice, and keep the print sheets clean.<button class="copy">Copy prompt</button></pre>
+<div class="see"><b>You should see:</b> An icon on the home screen, the book still there after a restart, a backup file you've actually restored once.</div>
+<div class="wrong"><b>Common wrong turn:</b> Trusting the backup you never test-restored. Restore it into a private window once, today.</div>
+</section>
+
+<section class="step">
+<h2>The bugs, left in on purpose</h2>
+<div class="files">
+<a href="draft1_FIRST_BUILD_NOT_THE_TOOL.html">The first draft (watch it accuse the wrong renter)</a>
+<a href="engine_v0_first_version.js">The first engine (two of its own checks fail)</a>
+<a href="engine.js">The shipped engine (29/29)</a>
+<a href="test.js">The 29 checks</a>
+<a href="sample.json">The sample salon's book</a>
+</div>
+</section>
+
+<section class="step">
+<h2>The finished app</h2>
+<p><a href="./">Open the Booth Rent Tracker</a> — free, installable, offline. Or download <a href="index.html" download>index.html</a> and keep your own copy.</p>
+</section>
+
+<footer>
+From Episode 61 on <a href="https://www.youtube.com/@jonathangatz">Jonathan Gatz</a> ·
+<a href="https://jonathangeorgegatz.github.io/tools/">all the free tools</a><br>
+Hazelwood Salon, its renters and every number here are sample data to test against — the math is real.
+</footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
+  const pre=b.parentElement, t=pre.cloneNode(true); t.querySelector('.copy').remove();
+  navigator.clipboard.writeText(t.textContent.trim()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy prompt',1200);});
+}));
+</script>
+<script data-goatcounter="https://classagatz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

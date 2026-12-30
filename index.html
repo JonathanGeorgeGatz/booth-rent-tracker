@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booth Rent Tracker — free, for salon & barbershop owners</title>
+<meta name="description" content="A free booth rent book for salon, barbershop and studio owners: every chair, every week, who's paid, who's behind, late fees only when the agreement names one. Installable, offline, yours.">
+<meta name="theme-color" content="#1c1418">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Booth Rent Tracker — free, for salon & barbershop owners">
+<meta property="og:description" content="Every chair, every week, who's paid. Free, installable, works offline. Late fees only when the agreement names one.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangeorgegatz.github.io/booth-rent-tracker/">
+<meta property="og:image" content="https://jonathangeorgegatz.github.io/booth-rent-tracker/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Jonathan Gatz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Booth Rent Tracker — free, for salon & barbershop owners">
+<meta name="twitter:description" content="Every chair, every week, who's paid. Free, installable, works offline.">
+<meta name="twitter:image" content="https://jonathangeorgegatz.github.io/booth-rent-tracker/og.png">
+<style>
+:root{
+  --paper:#f6efe9;--ink:#241c20;--card:#fffdfb;--line:#e4d7cd;--mut:#7a6a63;
+  --accent:#a4572e;--accent2:#5d3a54;--good:#2e7d57;--bad:#a02a2a;--warn:#946300;
+  --chip:#efe2d8;
+}
+html[data-theme="dark"]{
+  --paper:#1c1418;--ink:#f0e7e2;--card:#261d22;--line:#3c2f36;--mut:#a39089;
+  --accent:#d98a5d;--accent2:#c89ab8;--good:#5fbd92;--bad:#e07a7a;--warn:#d9a94e;
+  --chip:#332730;
+}
+*{box-sizing:border-box}
+body{font:16px/1.55 -apple-system,system-ui,Segoe UI,sans-serif;margin:0;background:var(--paper);color:var(--ink)}
+header{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.wrap{max-width:860px;margin:0 auto;padding:0 4px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:24px}.brand .tag{color:var(--mut);font-size:14px}
+.tools-link{font-size:14px;color:var(--accent);text-decoration:none;font-weight:600}
+nav{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+nav button{background:none;border:1px solid var(--line);border-radius:20px;padding:7px 14px;font:600 14px system-ui;color:var(--ink);cursor:pointer}
+nav button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#themeBtn{margin-left:auto}
+main{max-width:860px;margin:0 auto;padding:16px}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);color:var(--mut);font-size:12.5px;padding:4px 10px;border-radius:14px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile .k{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.tile .v{font-size:22px;font-weight:800;margin-top:2px}
+.tile .v.bad{color:var(--bad)} .tile .v.good{color:var(--good)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.row .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.row h3{margin:0;font-size:18px}.row .sub{color:var(--mut);font-size:13.5px}
+.verdict{font:800 12.5px system-ui;letter-spacing:.05em;padding:4px 10px;border-radius:6px;color:#fff;white-space:nowrap}
+.v-BEHIND{background:var(--bad)} .v-LATE{background:#b85c1f} .v-DUE{background:var(--warn)}
+.v-CURRENT{background:var(--good)} .v-PAIDAHEAD{background:var(--accent2)}
+.owes .amt{font-size:20px;font-weight:800}
+.owes small{display:block;font-weight:600;color:var(--mut);font-size:13px;margin-top:2px}
+.weeks{margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.weeks li{padding:2px 0}
+.rbtns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+button.act{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
+button.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:600 14px system-ui;color:var(--ink);cursor:pointer}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+label{display:block;font:600 13.5px system-ui;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:15px system-ui}
+.err{color:var(--bad);font-size:14px;font-weight:600;margin-top:8px;min-height:1.2em}
+.ok-note{color:var(--good);font-size:14px;font-weight:600;margin-top:8px}
+.refused{border-left:4px solid var(--bad);padding:8px 12px;background:var(--card);margin:10px 0;font-size:14px}
+footer{max-width:860px;margin:30px auto 40px;padding:16px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--accent)}
+.hidden{display:none}
+h2{font-size:20px;margin:18px 0 8px}
+@media print{header,nav,.rbtns,footer,.chip,form,.tiles{display:none}body{background:#fff;color:#000}.row{border:1px solid #999;break-inside:avoid}
+  #printArea{display:block!important}}
+#printArea{display:none;font:14px/1.5 ui-monospace,Menlo,monospace}
+@media print{main{display:none}#printArea{display:block;padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div class="brand"><a class="tools-link" href="https://jonathangeorgegatz.github.io/tools/">Free tools</a>
+      <h1>Booth Rent Tracker</h1><div class="tag">Every chair, every week, who's paid.</div></div>
+  </div>
+  <nav>
+    <button data-view="board" aria-current="true">The board</button>
+    <button data-view="log">Log a payment</button>
+    <button data-view="renters">Renters</button>
+    <button data-view="setup">Setup</button>
+    <button id="themeBtn" class="ghost" aria-label="Switch theme">◐ Theme</button>
+  </nav>
+</div></header>
+<main>
+  <span class="chip" id="chip">Hazelwood Salon is a sample salon to test against — load your own book any time.</span>
+
+  <section id="view-board">
+    <div class="tiles" id="tiles"></div>
+    <div id="board"></div>
+    <div id="refusedBox"></div>
+  </section>
+
+  <section id="view-log" class="hidden">
+    <h2>Log a payment</h2>
+    <form id="payForm">
+      <label for="payRenter">Renter</label><select id="payRenter"></select>
+      <label for="payDate">Date</label><input id="payDate" placeholder="2026-10-30" inputmode="numeric">
+      <label for="payAmount">Amount</label><input id="payAmount" placeholder="185.00" inputmode="decimal">
+      <label for="payMethod">Method</label><select id="payMethod"><option>cash</option><option>check</option><option>card</option><option>cash app</option></select>
+      <div class="err" id="payErr"></div>
+      <button class="act" type="submit">Save payment</button>
+    </form>
+    <h2>Recent payments</h2>
+    <div id="payList"></div>
+  </section>
+
+  <section id="view-renters" class="hidden">
+    <h2>Renters & agreements</h2>
+    <form id="renterForm">
+      <label for="rName">Name</label><input id="rName" placeholder="Name">
+      <label for="rChair">Chair</label><input id="rChair" placeholder="Chair 1">
+      <label for="rCadence">Rent is due</label><select id="rCadence"><option value="weekly">weekly</option><option value="monthly">monthly</option></select>
+      <label for="rRate">Rent amount</label><input id="rRate" placeholder="185.00" inputmode="decimal">
+      <label for="rStart">First due date</label><input id="rStart" placeholder="2026-03-02" inputmode="numeric">
+      <label for="rGrace">Grace days (from the agreement)</label><input id="rGrace" placeholder="3" inputmode="numeric">
+      <label for="rFee">Late fee, if the agreement names one</label><input id="rFee" placeholder="20.00 — or leave empty" inputmode="decimal">
+      <label for="rEnd">End date (only when an agreement ends)</label><input id="rEnd" placeholder="">
+      <div class="err" id="rErr"></div>
+      <button class="act" type="submit">Save renter</button>
+    </form>
+    <div id="renterList"></div>
+  </section>
+
+  <section id="view-setup" class="hidden">
+    <h2>Setup</h2>
+    <form onsubmit="return false">
+      <label for="chairsIn">Chairs for rent in the shop</label><input id="chairsIn" inputmode="numeric">
+      <div class="rbtns">
+        <button class="act" id="saveChairs">Save</button>
+        <button class="ghost" id="loadSample">Load the sample salon</button>
+        <button class="ghost" id="exportBtn">Back up to a file</button>
+        <button class="ghost" id="importBtn">Restore from a backup</button>
+        <input type="file" id="importFile" class="hidden" accept="application/json">
+        <button class="ghost" id="eraseBtn">Erase this book</button>
+      </div>
+      <div class="err" id="setupErr"></div><div class="ok-note" id="setupOk"></div>
+    </form>
+    <p style="color:var(--mut);font-size:14px">Your book lives on this device only. Back it up to a file now and then — and restore it once somewhere, so you know the backup works.</p>
+  </section>
+</main>
+<div id="printArea"></div>
+<footer>
+  Free, from the <a href="https://jonathangeorgegatz.github.io/tools/">Jonathan Gatz tools page</a> ·
+  <a href="build.html">build it yourself</a> ·
+  <a href="https://www.youtube.com/@jonathangatz">watch the build</a><br>
+  Hazelwood Salon and its numbers are sample data to test against — the math is real.
+</footer>
+<script>
+/* Booth Rent Book engine — pure function, integer cents, real calendar dates.
+   Rules (the contract, written before the code):
+   - Money is integer cents. Anything the parser can't read exactly is REFUSED by name, never guessed.
+   - Every date must survive a round trip through a real calendar (no February 30th, no 11/31).
+   - A weekly agreement comes due every seven days from its start date.
+   - A monthly agreement comes due on the start date's day each month, clamped to the month's end
+     (a renter who starts on the 31st owes rent on Feb 28 in a common year, never on March 3).
+   - A payment pays the renter's OLDEST unpaid period first; partial money stays counted;
+     money beyond every due period is credit toward the next period.
+   - A period is owed once its due date is on or before asOf. asOf = the newest valid date in the book.
+   - Late = a due period not fully covered, with asOf past dueDate + that renter's own grace days.
+   - A late fee is charged only when THAT renter's agreement names one: flat, once per late period.
+   - One verdict per renter, worst first: BEHIND (2+ unpaid periods) > LATE (1 unpaid past grace)
+     > DUE (owed or coming due inside grace/next 7 days, not yet covered) > PAID AHEAD (credit covers
+     the next period) > CURRENT.
+*/
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.RentEngine = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var DAY = 86400000;
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  // Real-calendar date check: the string must round-trip exactly.
+  function parseDate(s) {
+    if (typeof s !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return dt.getTime();
+  }
+  function fmtDate(t) {
+    var d = new Date(t);
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  }
+
+  // Money: integer cents, or refuse. Accepts "185", "185.00", "$1,850.25", "185.5" (=185.50).
+  function parseCents(v) {
+    if (typeof v === "number") {
+      if (!isFinite(v) || Math.floor(v) !== v) return null; // numbers must already be integer cents
+      return v;
+    }
+    if (typeof v !== "string") return null;
+    var s = v.trim().replace(/^\$/, "").replace(/,/g, "");
+    var m = /^(\d+)(?:\.(\d{1,2}))?$/.exec(s);
+    if (!m) return null;
+    var cents = +m[1] * 100;
+    if (m[2]) cents += m[2].length === 1 ? +m[2] * 10 : +m[2];
+    return cents;
+  }
+
+  function daysInMonth(y, mo) { return new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(); }
+
+  // Day-clamped month stepping: Jan 31 -> Feb 28 (common year) -> Mar 31 ...
+  function addMonthsClamped(startT, k) {
+    var d = new Date(startT);
+    var y = d.getUTCFullYear(), mo = d.getUTCMonth(), day = d.getUTCDate();
+    var tm = mo + k, ty = y + Math.floor(tm / 12), tmo = ((tm % 12) + 12) % 12;
+    var td = Math.min(day, daysInMonth(ty, tmo));
+    return Date.UTC(ty, tmo, td);
+  }
+
+  // Due dates for one renter, up to (and including) `until`.
+  function dueDates(renter, until) {
+    var out = [], t, k = 0;
+    var endT = renter._end != null ? renter._end : Infinity;
+    if (renter.cadence === "weekly") {
+      for (t = renter._start; t <= until && t <= endT; t += 7 * DAY) out.push(t);
+    } else {
+      for (k = 0; ; k++) {
+        t = addMonthsClamped(renter._start, k);
+        if (t > until || t > endT) break;
+        out.push(t);
+      }
+    }
+    return out;
+  }
+
+  function computeBook(data) {
+    var refused = [];
+    var renters = [];
+    var seen = {};
+    (data.renters || []).forEach(function (r, i) {
+      var where = "renters row " + (i + 1) + (r && r.name ? " (" + r.name + ")" : "");
+      var start = parseDate(r.start);
+      if (start == null) { refused.push({ where: where, field: "start", value: String(r.start), reason: "not a real calendar date" }); return; }
+      var end = null;
+      if (r.end != null && r.end !== "") {
+        end = parseDate(r.end);
+        if (end == null) { refused.push({ where: where, field: "end", value: String(r.end), reason: "not a real calendar date" }); return; }
+      }
+      var rate = parseCents(r.rate);
+      if (rate == null || rate <= 0) { refused.push({ where: where, field: "rate", value: String(r.rate), reason: "not money the page can read" }); return; }
+      var fee = r.lateFee == null || r.lateFee === "" ? 0 : parseCents(r.lateFee);
+      if (fee == null || fee < 0) { refused.push({ where: where, field: "lateFee", value: String(r.lateFee), reason: "not money the page can read" }); return; }
+      var grace = r.graceDays == null || r.graceDays === "" ? 0 : +r.graceDays;
+      if (!isFinite(grace) || grace < 0 || Math.floor(grace) !== grace) { refused.push({ where: where, field: "graceDays", value: String(r.graceDays), reason: "not a whole number of days" }); return; }
+      if (r.cadence !== "weekly" && r.cadence !== "monthly") { refused.push({ where: where, field: "cadence", value: String(r.cadence), reason: "must be weekly or monthly" }); return; }
+      if (seen[r.id]) { refused.push({ where: where, field: "id", value: String(r.id), reason: "duplicate renter id" }); return; }
+      seen[r.id] = true;
+      renters.push({ id: r.id, name: r.name, chair: r.chair, cadence: r.cadence, _start: start, _end: end, rate: rate, lateFee: fee, graceDays: grace });
+    });
+
+    var payments = [];
+    var pseen = {};
+    (data.payments || []).forEach(function (p, i) {
+      var where = "payments row " + (i + 1) + (p && p.id ? " (" + p.id + ")" : "");
+      var t = parseDate(p.date);
+      if (t == null) { refused.push({ where: where, field: "date", value: String(p.date), reason: "not a real calendar date" }); return; }
+      var amt = parseCents(p.amount);
+      if (amt == null || amt <= 0) { refused.push({ where: where, field: "amount", value: String(p.amount), reason: "not money the page can read" }); return; }
+      if (!renters.some(function (r) { return r.id === p.renter; })) { refused.push({ where: where, field: "renter", value: String(p.renter), reason: "no renter with this id" }); return; }
+      if (pseen[p.id]) { refused.push({ where: where, field: "id", value: String(p.id), reason: "duplicate payment id" }); return; }
+      pseen[p.id] = true;
+      payments.push({ id: p.id, _t: t, renter: p.renter, amount: amt, method: p.method || "", note: p.note || "" });
+    });
+
+    // asOf = newest valid date anywhere in the book.
+    var asOf = -Infinity;
+    payments.forEach(function (p) { if (p._t > asOf) asOf = p._t; });
+    renters.forEach(function (r) {
+      if (r._start > asOf) asOf = r._start;
+      if (r._end != null && r._end > asOf) asOf = r._end;
+    });
+    if (asOf === -Infinity) asOf = null;
+
+    var rows = [];
+    var totals = { outstandingRent: 0, lateFees: 0, owedWithFees: 0, collectedThisMonth: 0, credit: 0, comingDueWeek: 0 };
+    var monthKey = asOf == null ? null : fmtDate(asOf).slice(0, 7);
+
+    renters.forEach(function (r) {
+      var due = asOf == null ? [] : dueDates(r, asOf);
+      var mine = payments.filter(function (p) { return p.renter === r.id; })
+        .sort(function (a, b) { return a._t - b._t || (a.id < b.id ? -1 : 1); });
+      var paidTotal = mine.reduce(function (s, p) { return s + p.amount; }, 0);
+
+      // FIFO cover
+      var pool = paidTotal;
+      var periods = due.map(function (t) {
+        var covered = Math.min(pool, r.rate); pool -= covered;
+        return { due: t, owed: r.rate - covered, covered: covered };
+      });
+      var credit = pool; // money past every due period
+      var unpaid = periods.filter(function (p) { return p.owed > 0; });
+      var balance = unpaid.reduce(function (s, p) { return s + p.owed; }, 0);
+
+      // late periods: unpaid and past grace at asOf
+      var late = unpaid.filter(function (p) { return asOf > p.due + r.graceDays * DAY; });
+      var fees = late.length * r.lateFee;
+
+      var verdict, detail = "";
+      var nextDue = null;
+      if (asOf != null && r._end == null) {
+        var nd = r.cadence === "weekly" ? due.length ? due[due.length - 1] + 7 * DAY : r._start
+          : addMonthsClamped(r._start, due.length);
+        nextDue = nd;
+      }
+      // "Coming due" is information, never an accusation: a renter with nothing owed is CURRENT.
+      var comingDue = nextDue != null && nextDue <= asOf + 7 * DAY && credit < r.rate ? r.rate - credit : 0;
+      if (unpaid.length >= 2) { verdict = "BEHIND"; detail = unpaid.length + " periods unpaid"; }
+      else if (late.length === 1) { verdict = "LATE"; detail = Math.floor((asOf - late[0].due) / DAY) + " days past due"; }
+      else if (unpaid.length === 1) { verdict = "DUE"; detail = "due " + fmtDate(unpaid[0].due) + ", inside grace"; }
+      else if (nextDue != null && credit >= r.rate) { verdict = "PAID AHEAD"; detail = "credit covers " + fmtDate(nextDue); }
+      else { verdict = "CURRENT"; detail = "paid through " + (due.length ? fmtDate(due[due.length - 1]) : "start"); }
+      if (r._end != null && unpaid.length === 0) { verdict = "CURRENT"; detail = "agreement ended " + fmtDate(r._end) + ", settled"; }
+
+      var daysQuiet = mine.length ? Math.floor((asOf - mine[mine.length - 1]._t) / DAY) : (asOf != null ? Math.floor((asOf - r._start) / DAY) : 0);
+      var collectedThisMonth = mine.reduce(function (s, p) { return s + (fmtDate(p._t).slice(0, 7) === monthKey ? p.amount : 0); }, 0);
+
+      totals.outstandingRent += balance;
+      totals.lateFees += fees;
+      totals.collectedThisMonth += collectedThisMonth;
+      totals.credit += credit;
+      totals.comingDueWeek += comingDue;
+
+      rows.push({
+        id: r.id, name: r.name, chair: r.chair, cadence: r.cadence, rate: r.rate,
+        start: fmtDate(r._start), end: r._end != null ? fmtDate(r._end) : null,
+        graceDays: r.graceDays, lateFee: r.lateFee,
+        periodsDue: due.length, paidTotal: paidTotal, balance: balance, credit: credit,
+        unpaid: unpaid.map(function (p) { return { due: fmtDate(p.due), owed: p.owed }; }),
+        latePeriods: late.length, fees: fees, owedWithFees: balance + fees,
+        verdict: verdict, detail: detail, daysQuiet: daysQuiet,
+        nextDue: nextDue != null ? fmtDate(nextDue) : null, comingDue: comingDue,
+        lastPayment: mine.length ? fmtDate(mine[mine.length - 1]._t) : null,
+        collectedThisMonth: collectedThisMonth,
+        ended: r._end != null
+      });
+    });
+
+    totals.owedWithFees = totals.outstandingRent + totals.lateFees;
+
+    var ORDER = { BEHIND: 0, LATE: 1, DUE: 2, CURRENT: 3, "PAID AHEAD": 4 };
+    rows.sort(function (a, b) {
+      return ORDER[a.verdict] - ORDER[b.verdict] || b.owedWithFees - a.owedWithFees || (a.name < b.name ? -1 : 1);
+    });
+
+    // self-check: conservation per renter — paid = covered + credit, due = covered + balance
+    var selfCheck = rows.every(function (row) {
+      var covered = row.paidTotal - row.credit;
+      var dueTotal = row.periodsDue * row.rate;
+      return covered >= 0 && dueTotal === covered + row.balance;
+    });
+
+    return {
+      asOf: asOf == null ? null : fmtDate(asOf),
+      rows: rows, refused: refused, totals: totals, selfCheck: selfCheck,
+      chairs: data.chairs || null,
+      chairsFilled: rows.filter(function (r) { return !r.ended; }).length
+    };
+  }
+
+  function fmtMoney(c) {
+    var neg = c < 0 ? "-" : ""; c = Math.abs(c);
+    return neg + "$" + Math.floor(c / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + pad(c % 100);
+  }
+
+  return { computeBook: computeBook, parseCents: parseCents, parseDate: parseDate, fmtMoney: fmtMoney, addMonthsClamped: addMonthsClamped, fmtDate: fmtDate };
+});
+
+</script>
+<script>
+(function(){
+"use strict";
+var E = window.RentEngine;
+var KEY = "booth-rent-tracker-v1";
+var state = null;
+
+function loadState(){
+  try{ var s = localStorage.getItem(KEY); if(s) return JSON.parse(s); }catch(e){}
+  return null;
+}
+function saveState(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+function money(c){ return E.fmtMoney(c); }
+function $(id){ return document.getElementById(id); }
+
+var SAMPLE = {
+ "business": "Hazelwood Salon",
+ "note": "Sample data. Hazelwood Salon is a sample salon to test against - renters and payments generated for the build. Contact emails, if any, use @example.com.",
+ "chairs": 5,
+ "renters": [
+  {
+   "id": "R-01",
+   "name": "Shay Dominguez",
+   "chair": "Chair 2",
+   "cadence": "weekly",
+   "rate": "185.00",
+   "start": "2026-03-02",
+   "graceDays": 3,
+   "lateFee": "20.00"
+  },
+  {
+   "id": "R-02",
+   "name": "Imani Brooks",
+   "chair": "Chair 3",
+   "cadence": "monthly",
+   "rate": "800.00",
+   "start": "2026-02-01",
+   "graceDays": 3,
+   "lateFee": "25.00"
+  },
+  {
+   "id": "R-03",
+   "name": "Walt Jurgens",
+   "chair": "Chair 4",
+   "cadence": "weekly",
+   "rate": "150.00",
+   "start": "2026-01-05",
+   "graceDays": 3,
+   "lateFee": ""
+  },
+  {
+   "id": "R-04",
+   "name": "Noor Haddad",
+   "chair": "Chair 5",
+   "cadence": "weekly",
+   "rate": "165.00",
+   "start": "2026-06-01",
+   "graceDays": 3,
+   "lateFee": "15.00"
+  },
+  {
+   "id": "R-05",
+   "name": "Colleen Byrne",
+   "chair": "Chair 1",
+   "cadence": "weekly",
+   "rate": "160.00",
+   "start": "2026-01-12",
+   "graceDays": 3,
+   "lateFee": "20.00",
+   "end": "2026-10-03"
+  }
+ ],
+ "payments": [
+  {
+   "id": "P-001",
+   "date": "2026-03-02",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-002",
+   "date": "2026-03-09",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-003",
+   "date": "2026-03-16",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-004",
+   "date": "2026-03-23",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-005",
+   "date": "2026-03-30",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-006",
+   "date": "2026-04-06",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-007",
+   "date": "2026-04-13",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-008",
+   "date": "2026-04-20",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-009",
+   "date": "2026-04-27",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-010",
+   "date": "2026-05-04",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-011",
+   "date": "2026-05-11",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-012",
+   "date": "2026-05-18",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-013",
+   "date": "2026-05-25",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-014",
+   "date": "2026-06-01",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-015",
+   "date": "2026-06-08",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-016",
+   "date": "2026-06-15",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-017",
+   "date": "2026-06-22",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-018",
+   "date": "2026-06-29",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-019",
+   "date": "2026-07-06",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-020",
+   "date": "2026-07-13",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-021",
+   "date": "2026-07-20",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-022",
+   "date": "2026-07-27",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-023",
+   "date": "2026-08-03",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-024",
+   "date": "2026-08-10",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-025",
+   "date": "2026-08-17",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-026",
+   "date": "2026-08-24",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-027",
+   "date": "2026-08-31",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-028",
+   "date": "2026-09-07",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-029",
+   "date": "2026-09-14",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-030",
+   "date": "2026-09-21",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-031",
+   "date": "2026-09-28",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-032",
+   "date": "2026-10-05",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-033",
+   "date": "2026-10-12",
+   "renter": "R-01",
+   "amount": "185.00",
+   "method": "cash app",
+   "note": ""
+  },
+  {
+   "id": "P-034",
+   "date": "2026-02-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-035",
+   "date": "2026-03-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-036",
+   "date": "2026-04-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-037",
+   "date": "2026-05-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-038",
+   "date": "2026-06-03",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-039",
+   "date": "2026-07-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-040",
+   "date": "2026-08-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-041",
+   "date": "2026-09-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-042",
+   "date": "2026-10-01",
+   "renter": "R-02",
+   "amount": "800.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-043",
+   "date": "2026-01-05",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-044",
+   "date": "2026-01-12",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-045",
+   "date": "2026-01-19",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-046",
+   "date": "2026-01-26",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-047",
+   "date": "2026-02-02",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-048",
+   "date": "2026-02-09",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-049",
+   "date": "2026-02-16",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-050",
+   "date": "2026-02-23",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-051",
+   "date": "2026-03-02",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-052",
+   "date": "2026-03-09",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-053",
+   "date": "2026-03-16",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-054",
+   "date": "2026-03-23",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-055",
+   "date": "2026-03-30",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-056",
+   "date": "2026-04-06",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-057",
+   "date": "2026-04-13",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-058",
+   "date": "2026-04-20",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-059",
+   "date": "2026-04-27",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-060",
+   "date": "2026-05-04",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-061",
+   "date": "2026-05-11",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-062",
+   "date": "2026-05-18",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-063",
+   "date": "2026-05-25",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-064",
+   "date": "2026-06-01",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-065",
+   "date": "2026-06-08",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-066",
+   "date": "2026-06-15",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-067",
+   "date": "2026-06-22",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-068",
+   "date": "2026-06-29",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-069",
+   "date": "2026-07-06",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-070",
+   "date": "2026-07-13",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-071",
+   "date": "2026-07-20",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-072",
+   "date": "2026-07-27",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-073",
+   "date": "2026-08-03",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-074",
+   "date": "2026-08-10",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-075",
+   "date": "2026-08-17",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-076",
+   "date": "2026-08-24",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-077",
+   "date": "2026-08-31",
+   "renter": "R-03",
+   "amount": "150.00",
+   "method": "cash",
+   "note": ""
+  },
+  {
+   "id": "P-078",
+   "date": "2026-09-07",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-079",
+   "date": "2026-09-14",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-080",
+   "date": "2026-09-21",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-081",
+   "date": "2026-09-28",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-082",
+   "date": "2026-10-05",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-083",
+   "date": "2026-10-12",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-084",
+   "date": "2026-10-19",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-085",
+   "date": "2026-10-26",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "partial - said he'd catch up"
+  },
+  {
+   "id": "P-086",
+   "date": "2026-10-30",
+   "renter": "R-03",
+   "amount": "100.00",
+   "method": "cash",
+   "note": "Friday catch-up"
+  },
+  {
+   "id": "P-087",
+   "date": "2026-06-01",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-088",
+   "date": "2026-06-08",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-089",
+   "date": "2026-06-15",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-090",
+   "date": "2026-06-22",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-091",
+   "date": "2026-06-29",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-092",
+   "date": "2026-07-06",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-093",
+   "date": "2026-07-13",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-094",
+   "date": "2026-07-20",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-095",
+   "date": "2026-07-27",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-096",
+   "date": "2026-08-03",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-097",
+   "date": "2026-08-10",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-098",
+   "date": "2026-08-17",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-099",
+   "date": "2026-08-24",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-100",
+   "date": "2026-08-31",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-101",
+   "date": "2026-09-07",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-102",
+   "date": "2026-09-14",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-103",
+   "date": "2026-09-21",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-104",
+   "date": "2026-09-28",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-105",
+   "date": "2026-10-05",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-106",
+   "date": "2026-10-12",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-107",
+   "date": "2026-10-19",
+   "renter": "R-04",
+   "amount": "165.00",
+   "method": "card",
+   "note": ""
+  },
+  {
+   "id": "P-108",
+   "date": "2026-10-23",
+   "renter": "R-04",
+   "amount": "330.00",
+   "method": "card",
+   "note": "paid ahead before vacation"
+  },
+  {
+   "id": "P-109",
+   "date": "2026-01-12",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-110",
+   "date": "2026-01-19",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-111",
+   "date": "2026-01-26",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-112",
+   "date": "2026-02-02",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-113",
+   "date": "2026-02-09",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-114",
+   "date": "2026-02-16",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-115",
+   "date": "2026-02-23",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-116",
+   "date": "2026-03-02",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-117",
+   "date": "2026-03-09",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-118",
+   "date": "2026-03-16",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-119",
+   "date": "2026-03-23",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-120",
+   "date": "2026-03-30",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-121",
+   "date": "2026-04-06",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-122",
+   "date": "2026-04-13",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-123",
+   "date": "2026-04-20",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-124",
+   "date": "2026-04-27",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-125",
+   "date": "2026-05-04",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-126",
+   "date": "2026-05-11",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-127",
+   "date": "2026-05-18",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-128",
+   "date": "2026-05-25",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-129",
+   "date": "2026-06-01",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-130",
+   "date": "2026-06-08",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-131",
+   "date": "2026-06-15",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-132",
+   "date": "2026-06-22",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-133",
+   "date": "2026-06-29",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-134",
+   "date": "2026-07-06",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-135",
+   "date": "2026-07-13",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-136",
+   "date": "2026-07-20",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-137",
+   "date": "2026-07-27",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-138",
+   "date": "2026-08-03",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-139",
+   "date": "2026-08-10",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-140",
+   "date": "2026-08-17",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-141",
+   "date": "2026-08-24",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-142",
+   "date": "2026-08-31",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-143",
+   "date": "2026-09-07",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-144",
+   "date": "2026-09-14",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  },
+  {
+   "id": "P-145",
+   "date": "2026-09-21",
+   "renter": "R-05",
+   "amount": "160.00",
+   "method": "check",
+   "note": ""
+  }
+ ]
+};
+
+function ensureState(){
+  state = loadState();
+  if(!state){ state = JSON.parse(JSON.stringify(SAMPLE)); state._isSample = true; saveState(); }
+}
+
+function monthName(ym){
+  var M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  return M[+ym.slice(5,7)-1];
+}
+
+function render(){
+  var out = E.computeBook(state);
+  var tiles = $("tiles"); tiles.innerHTML = "";
+  var mk = function(k,v,cls){ var d=document.createElement("div"); d.className="tile";
+    d.innerHTML='<div class="k">'+k+'</div><div class="v '+(cls||"")+'">'+v+"</div>"; tiles.appendChild(d); };
+  var mn = out.asOf ? monthName(out.asOf) : "";
+  mk("Collected in "+(mn||"this month"), money(out.totals.collectedThisMonth), "good");
+  mk("Still owed + fees", money(out.totals.owedWithFees), out.totals.owedWithFees>0?"bad":"");
+  mk("Coming due this week", money(out.totals.comingDueWeek));
+  mk("Chairs filled", out.chairsFilled + (out.chairs ? " of " + out.chairs : ""));
+  $("chip").textContent = state._isSample
+    ? "Hazelwood Salon is a sample salon to test against — load your own book any time."
+    : "Your book · as of " + (out.asOf || "today");
+
+  var board = $("board"); board.innerHTML = "";
+  out.rows.forEach(function(r){
+    var d = document.createElement("div"); d.className="row";
+    var owed = r.owedWithFees;
+    var feeLine = r.fees>0 ? money(r.balance)+" rent + "+money(r.fees)+" in late fees the agreement names" :
+      (r.latePeriods>0 ? money(r.balance)+" rent — the agreement names no late fee" : "");
+    var weeks = r.unpaid.map(function(u){ return "<li>Unpaid: period due "+u.due+" — "+money(u.owed)+" still owed</li>"; }).join("");
+    var quiet = r.daysQuiet>=14 && owed>0 ? '<li>'+r.daysQuiet+' days since the last payment</li>' : "";
+    var coming = r.comingDue>0 && owed===0 ? '<li>Next: '+money(r.comingDue)+' due '+r.nextDue+'</li>' : "";
+    d.innerHTML =
+      '<div class="head"><h3>'+r.name+'</h3><span class="verdict v-'+r.verdict.replace(" ","")+'">'+r.verdict+"</span></div>"+
+      '<div class="sub">'+r.chair+" · "+money(r.rate)+" "+r.cadence+(r.ended?" · agreement ended "+r.end:"")+"</div>"+
+      (owed>0 ? '<div class="owes"><span class="amt">'+money(owed)+'</span> <small>'+feeLine+"</small></div>" : "")+
+      '<ul class="weeks">'+weeks+quiet+coming+"</ul>"+
+      '<div class="rbtns"><button class="ghost" data-stmt="'+r.id+'">Print a statement</button></div>';
+    board.appendChild(d);
+  });
+  board.querySelectorAll("[data-stmt]").forEach(function(b){
+    b.addEventListener("click", function(){ printStatement(b.getAttribute("data-stmt"), out); });
+  });
+
+  var rb = $("refusedBox"); rb.innerHTML = "";
+  out.refused.forEach(function(x){
+    var d=document.createElement("div"); d.className="refused";
+    d.textContent = "Refused, not guessed: " + x.where + " — " + x.field + ' "' + x.value + '" (' + x.reason + ")";
+    rb.appendChild(d);
+  });
+
+  var sel = $("payRenter"); sel.innerHTML="";
+  (state.renters||[]).forEach(function(r){ if(r.end) return;
+    var o=document.createElement("option"); o.value=r.id; o.textContent=r.name+" — "+r.chair; sel.appendChild(o); });
+
+  var pl = $("payList"); pl.innerHTML="";
+  (state.payments||[]).slice(-12).reverse().forEach(function(p){
+    var who=(state.renters||[]).filter(function(r){return r.id===p.renter;})[0];
+    var d=document.createElement("div"); d.className="row";
+    d.innerHTML='<div class="head"><h3 style="font-size:15px">'+(who?who.name:p.renter)+" — "+p.amount.replace(/^\$?/,"$")+'</h3><span class="sub">'+p.date+" · "+p.method+'</span></div>'+
+      '<div class="rbtns"><button class="ghost" data-rcpt="'+p.id+'">Print a receipt</button></div>';
+    pl.appendChild(d);
+  });
+  pl.querySelectorAll("[data-rcpt]").forEach(function(b){
+    b.addEventListener("click", function(){ printReceipt(b.getAttribute("data-rcpt")); });
+  });
+
+  var rl = $("renterList"); rl.innerHTML="";
+  (state.renters||[]).forEach(function(r){
+    var d=document.createElement("div"); d.className="row";
+    d.innerHTML='<div class="head"><h3 style="font-size:16px">'+r.name+'</h3><span class="sub">'+r.chair+" · "+r.rate+" "+r.cadence+" · from "+r.start+
+      (r.end?" to "+r.end:"")+" · grace "+(r.graceDays||0)+"d · fee "+(r.lateFee||"none")+"</span></div>";
+    rl.appendChild(d);
+  });
+
+  $("chairsIn").value = state.chairs || "";
+}
+
+function printStatement(id, out){
+  var row = out.rows.filter(function(r){return r.id===id;})[0]; if(!row) return;
+  var lines = [];
+  lines.push("BOOTH RENT STATEMENT — " + (state.business||"") );
+  lines.push(row.name + " · " + row.chair + " · " + money(row.rate) + " " + row.cadence);
+  lines.push("As of " + out.asOf);
+  lines.push("");
+  lines.push("Periods due to date: " + row.periodsDue + "   Paid in: " + money(row.paidTotal));
+  row.unpaid.forEach(function(u){ lines.push("  UNPAID  period due " + u.due + "   " + money(u.owed) + " owed"); });
+  if(row.fees>0) lines.push("  LATE FEES per the agreement: " + money(row.fees));
+  if(row.credit>0) lines.push("  CREDIT on account: " + money(row.credit));
+  lines.push("");
+  lines.push("BALANCE: " + money(row.owedWithFees));
+  lines.push("");
+  lines.push("Signed: ____________________    Date: ____________");
+  $("printArea").textContent = lines.join("\n");
+  window.print();
+}
+function printReceipt(pid){
+  var p=(state.payments||[]).filter(function(x){return x.id===pid;})[0]; if(!p) return;
+  var who=(state.renters||[]).filter(function(r){return r.id===p.renter;})[0];
+  $("printArea").textContent =
+    "RENT RECEIPT — " + (state.business||"") + "\n" +
+    (who?who.name:p.renter) + " · " + p.date + "\nAmount: $" + String(p.amount).replace(/^\$/,"") + " (" + p.method + ")\n\nReceived by: ____________________";
+  window.print();
+}
+
+document.querySelectorAll("nav button[data-view]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("nav button[data-view]").forEach(function(x){x.removeAttribute("aria-current");});
+    b.setAttribute("aria-current","true");
+    ["board","log","renters","setup"].forEach(function(v){
+      $("view-"+v).classList.toggle("hidden", v!==b.getAttribute("data-view"));
+    });
+  });
+});
+
+$("payForm").addEventListener("submit", function(ev){
+  ev.preventDefault(); var err=$("payErr"); err.textContent="";
+  var date=$("payDate").value.trim(), amt=$("payAmount").value.trim();
+  if(E.parseDate(date)==null){ err.textContent='"'+date+'" is not a day on a real calendar — the page refuses it rather than guess.'; return; }
+  if(E.parseCents(amt)==null || E.parseCents(amt)<=0){ err.textContent='"'+amt+'" is not money this page can read — it refuses it rather than guess.'; return; }
+  var n=(state.payments||[]).length+1;
+  state.payments.push({ id:"P-"+String(n).padStart(3,"0")+"-u", date:date, renter:$("payRenter").value, amount:amt, method:$("payMethod").value });
+  state._isSample=false; saveState(); render();
+  $("payDate").value=""; $("payAmount").value="";
+});
+
+$("renterForm").addEventListener("submit", function(ev){
+  ev.preventDefault(); var err=$("rErr"); err.textContent="";
+  var start=$("rStart").value.trim(), rate=$("rRate").value.trim(), end=$("rEnd").value.trim();
+  if(E.parseDate(start)==null){ err.textContent='"'+start+'" is not a day on a real calendar.'; return; }
+  if(end && E.parseDate(end)==null){ err.textContent='"'+end+'" is not a day on a real calendar.'; return; }
+  if(E.parseCents(rate)==null){ err.textContent='"'+rate+'" is not money this page can read.'; return; }
+  var fee=$("rFee").value.trim();
+  if(fee && E.parseCents(fee)==null){ err.textContent='"'+fee+'" is not money this page can read.'; return; }
+  var g=$("rGrace").value.trim()||"0";
+  if(!/^\d+$/.test(g)){ err.textContent='Grace days must be a whole number.'; return; }
+  state.renters.push({ id:"R-"+String((state.renters||[]).length+1).padStart(2,"0")+"-u",
+    name:$("rName").value.trim()||"Renter", chair:$("rChair").value.trim()||"Chair",
+    cadence:$("rCadence").value, rate:rate, start:start, graceDays:+g, lateFee:fee, end:end||undefined });
+  state._isSample=false; saveState(); render();
+});
+
+$("saveChairs").addEventListener("click", function(){
+  var v=$("chairsIn").value.trim();
+  if(!/^\d+$/.test(v)){ $("setupErr").textContent="Chairs must be a whole number."; return; }
+  $("setupErr").textContent=""; state.chairs=+v; saveState(); render(); $("setupOk").textContent="Saved.";
+});
+$("loadSample").addEventListener("click", function(){
+  state=JSON.parse(JSON.stringify(SAMPLE)); state._isSample=true; saveState(); render();
+  $("setupOk").textContent="Sample loaded.";
+});
+$("exportBtn").addEventListener("click", function(){
+  var blob=new Blob([JSON.stringify(state,null,1)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="booth-rent-book-backup.json"; a.click();
+});
+$("importBtn").addEventListener("click", function(){ $("importFile").click(); });
+$("importFile").addEventListener("change", function(){
+  var f=this.files[0]; if(!f) return;
+  var rd=new FileReader();
+  rd.onload=function(){ try{ var j=JSON.parse(rd.result);
+      if(!j.renters||!j.payments) throw new Error("not a book");
+      state=j; state._isSample=false; saveState(); render(); $("setupOk").textContent="Backup restored.";
+    }catch(e){ $("setupErr").textContent="That file is not a rent-book backup — nothing was changed."; } };
+  rd.readAsText(f);
+});
+$("eraseBtn").addEventListener("click", function(){
+  if(!confirm("Erase this whole book from this device?")) return;
+  if(!confirm("Really erase it? There is no undo. (Your backup files are untouched.)")) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  state=JSON.parse(JSON.stringify(SAMPLE)); state._isSample=true; saveState(); render();
+});
+
+var themePref=null;
+try{ themePref=localStorage.getItem(KEY+"-theme"); }catch(e){}
+if(themePref) document.documentElement.setAttribute("data-theme", themePref);
+else if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+  document.documentElement.setAttribute("data-theme","dark");
+$("themeBtn").addEventListener("click", function(){
+  var cur=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",cur);
+  try{ localStorage.setItem(KEY+"-theme",cur); }catch(e){}
+});
+
+if("serviceWorker" in navigator && location.protocol!=="file:")
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+
+ensureState(); render();
+})();
+</script>
+<script data-goatcounter="https://classagatz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
